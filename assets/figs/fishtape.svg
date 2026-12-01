@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<circle cx="150" cy="140" r="112" fill="#f5c518"/>
+<circle cx="150" cy="140" r="96" fill="#fff"/>
+<circle cx="150" cy="140" r="92" fill="none" stroke="#2f2f35" stroke-width="6"/>
+<circle cx="150" cy="140" r="84" fill="none" stroke="#2f2f35" stroke-width="6"/>
+<circle cx="150" cy="140" r="76" fill="none" stroke="#2f2f35" stroke-width="6"/>
+<rect x="232" y="196" width="40" height="30" rx="6" fill="#2f2f35"/>
+<path d="M262 212 Q320 214 352 200" fill="none" stroke-width="6"/>
+<path d="M352 200 Q370 192 366 178 Q362 168 352 172" fill="none" stroke="#9aa3ae" stroke-width="5"/>
+<g class="lbl" fill="none" stroke="#55565e" stroke-width="1.5"><path d="M364 170 L372 150"/></g>
+<g class="lbl" stroke="none" fill="#2f2f35" font-size="13" font-weight="700"><text x="318" y="144">先の金具</text></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="15" font-weight="700"><text x="150" y="268">管の中に通して、反対がわで</text><text x="150" y="290">電線を引っかけて引っぱり入れる</text></g>
+</g></svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<rect x="20" y="104" width="230" height="72" rx="20" fill="#c9cdd3"/>
+<g stroke-width="2"><rect x="246" y="110" width="90" height="16" rx="8" fill="#3a3a42"/><rect x="246" y="132" width="90" height="16" rx="8" fill="#f7f7f7"/><rect x="246" y="154" width="90" height="16" rx="8" fill="#d6336c"/></g>
+<g fill="#e8a15a" stroke-width="2"><rect x="334" y="113" width="34" height="10" rx="4"/><rect x="334" y="135" width="34" height="10" rx="4"/><rect x="334" y="157" width="34" height="10" rx="4"/></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="14" font-weight="700"><text x="44" y="146" font-family="monospace">VVF 1.6-3C</text></g>
+<rect x="40" y="206" width="96" height="36" rx="12" fill="#c9cdd3"/>
+<g stroke-width="2"><circle cx="64" cy="224" r="10" fill="#3a3a42"/><circle cx="88" cy="224" r="10" fill="#f7f7f7"/><circle cx="112" cy="224" r="10" fill="#d6336c"/></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="14" font-weight="700"><text x="150" y="222">切り口：平たい形の中に</text><text x="150" y="242">電線が3本（黒・白・赤）</text><text x="246" y="96">黒・白・赤の電線</text></g>
+</g></svg>

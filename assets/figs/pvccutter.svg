@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<path d="M150 150 L44 268 Q34 280 48 284 L62 282 L168 166Z" fill="#e35d6a"/>
+<path d="M176 158 L118 280 Q114 292 128 290 L140 286 L194 168Z" fill="#e35d6a"/>
+<circle cx="172" cy="156" r="10" fill="#9aa3ae"/>
+<path d="M150 150 Q140 70 210 46 Q262 32 290 74 L244 84 Q206 80 190 120 Z" fill="#cfd5dd"/>
+<path d="M178 156 Q210 128 262 120 L300 96 Q306 140 262 158 Q222 170 194 168Z" fill="#cfd5dd"/>
+<circle cx="236" cy="112" r="34" fill="#c9cdd3"/><circle cx="236" cy="112" r="24" fill="#fff"/>
+<path d="M210 70 Q236 64 262 74" fill="none" stroke-width="4"/>
+<g class="lbl" fill="none" stroke="#55565e" stroke-width="1.5"><path d="M276 112 H300"/><path d="M266 64 L300 46"/></g>
+<g class="lbl" stroke="none" fill="#2f2f35" font-size="14" font-weight="700"><text x="306" y="117">VE管</text><text x="306" y="50">刃</text></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="15" font-weight="700"><text x="214" y="226">かたいビニルの管（VE管）を</text><text x="214" y="248">はさんで、まっすぐ切る</text></g>
+</g></svg>

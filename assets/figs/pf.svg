@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<path id="p" d="M30 220 C120 220 120 80 220 80 S330 150 380 120" fill="none" stroke="#2f2f35" stroke-width="46"/>
+<path d="M30 220 C120 220 120 80 220 80 S330 150 380 120" fill="none" stroke="#d8d2c4" stroke-width="41"/>
+<path d="M30 220 C120 220 120 80 220 80 S330 150 380 120" fill="none" stroke="#a9a293" stroke-width="41" stroke-dasharray="2.5 8" stroke-linecap="butt"/>
+<g class="lbl" stroke="none" fill="#55565e" font-size="14" font-weight="700"><text x="200" y="232">表面がじゃばら。</text><text x="200" y="252">手で自由に曲げられる</text><text x="200" y="272">プラスチックの管</text></g>
+</g></svg>

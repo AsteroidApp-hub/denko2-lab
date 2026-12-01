@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<path d="M110 90 L150 60 H300 L260 90Z" fill="#e6e9ee"/>
+<path d="M260 90 L300 60 V200 L260 230Z" fill="#cfd5dd"/>
+<rect x="110" y="90" width="150" height="140" fill="#dfe3e8"/>
+<rect x="128" y="108" width="114" height="104" fill="#b9c0c9"/>
+<path d="M128 108 L140 98 H252 L242 108" fill="none" stroke-width="1.5"/>
+<g fill="none" stroke-width="2"><ellipse cx="280" cy="140" rx="9" ry="15"/><ellipse cx="280" cy="140" rx="5" ry="9"/><ellipse cx="225" cy="74" rx="15" ry="7"/><ellipse cx="225" cy="74" rx="9" ry="4"/></g>
+<g fill="#9aa3ae"><circle cx="122" cy="102" r="4"/><circle cx="248" cy="218" r="4"/></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="14" font-weight="700"><text x="20" y="262">金属の箱。丸い「ノックアウト」をぬいて管をつなぐ</text><text x="300" y="150" font-size="12">ノックアウト</text></g>
+</g></svg>

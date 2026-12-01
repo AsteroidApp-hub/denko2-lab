@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用語集｜電工二種ラボ</title>
+<meta name="description" content="第二種電気工事士の学科で出てくる言葉を、読みがなとやさしい説明でまとめた用語集。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="learn">
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <div class="crumb"><span class="tag" style="--c:var(--blue)">ことばを調べる</span><span id="count"></span></div>
+      <h1>用語集</h1>
+      <p class="lead">むずかしい言葉の読みかたと意味をまとめました。レッスンや問題の中で点線の下線がある言葉は、押すとその場で意味が出ます。</p>
+    </div>
+    <img class="illust" src="assets/illust/bulb.svg" alt="" style="height:120px">
+  </div>
+  <div class="wrap" style="padding-bottom:80px">
+    <div class="yg-tools">
+      <input class="yg-search" id="q" type="search" placeholder="言葉・よみ・意味でさがす（例：せっち、絶縁）" aria-label="用語をさがす">
+    </div>
+    <nav class="yg-index" id="index" aria-label="五十音"></nav>
+    <div id="list"></div>
+  </div>
+</main>
+
+<script src="js/glossary.js"></script>
+<script src="js/common.js"></script>
+<script src="js/lessons.js"></script>
+<script>
+(function () {
+  const ROWS = [["あ", "あいうえお"], ["か", "かきくけこがぎぐげご"], ["さ", "さしすせそざじずぜぞ"], ["た", "たちつてとだぢづでど"], ["な", "なにぬねの"],
+    ["は", "はひふへほばびぶべぼぱぴぷぺぽ"], ["ま", "まみむめも"], ["や", "やゆよ"], ["ら", "らりるれろ"], ["わ", "わをん"]];
+  const hira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  const rowOf = r => { const c = hira(r)[0]; const row = ROWS.find(([, cs]) => cs.includes(c)); return row ? row[0] : "英字"; };
+  const items = GLOSSARY.filter(([, , m]) => m).map(([w, r, m, l]) => ({ w, r, m, l, key: hira(r), row: rowOf(r) }))
+    .sort((a, b) => a.key.localeCompare(b.key, "ja"));
+  const lessonTitle = id => (LESSONS.find(x => x.id === id) || {}).title;
+  const groups = ROWS.map(r => r[0]).concat(["英字"]);
+
+  function render(q) {
+    const s = q.trim(), hs = hira(s);
+    const hit = items.filter(it => !s || it.w.includes(s) || it.key.includes(hs) || it.m.includes(s));
+    document.getElementById("index").innerHTML = groups.map(g => `<a href="#row-${g}" class="${hit.some(it => it.row === g) ? "" : "off"}">${g}</a>`).join("");
+    document.getElementById("list").innerHTML = hit.length ? groups.filter(g => hit.some(it => it.row === g)).map(g => `
+      <section class="yg-group" id="row-${g}"><h2>${g}</h2><div class="yg-list">${hit.filter(it => it.row === g).map(it => `
+        <article class="yg-item" id="g-${encodeURIComponent(it.w)}">
+          <h3 class="no-ruby">${esc(it.w)}</h3>${it.r !== it.w ? `<span class="r">${esc(it.r)}</span>` : ""}
+          <p>${esc(it.m)}</p>
+          ${lessonTitle(it.l) ? `<a href="learn.html#${it.l}">レッスン：${esc(lessonTitle(it.l))}</a>` : ""}
+        </article>`).join("")}</div></section>`).join("")
+      : `<p class="yg-empty">「${esc(s)}」は見つかりませんでした。</p>`;
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("count").textContent = `${items.length}語`;
+    const q = document.getElementById("q");
+    q.addEventListener("input", () => render(q.value));
+    render("");
+    if (location.hash.startsWith("#g-")) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  });
+})();
+</script>
+</body>
+</html>

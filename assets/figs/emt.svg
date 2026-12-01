@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<rect x="14" y="136" width="186" height="44" fill="#d9dde3"/>
+<path d="M14 136 Q8 158 14 180" fill="none"/>
+<rect x="186" y="124" width="76" height="68" rx="6" fill="#b9c0c9"/>
+<rect x="216" y="96" width="14" height="28" fill="#9aa3ae"/>
+<path d="M210 78 H236 V86 L230 90 L224 86 L218 90 L212 86Z" fill="#9aa3ae"/>
+<g fill="none" stroke-width="2"><path d="M262 134 V182 M270 134 V182 M278 134 V182 M286 134 V182"/></g>
+<rect x="260" y="134" width="34" height="48" fill="none"/>
+<path d="M294 112 H310 V204 H294Z" fill="#9aa3ae"/>
+<path d="M330 40 V270" stroke-width="5"/>
+<g class="lbl" fill="none" stroke="#55565e" stroke-width="1.5"><path d="M210 70 L180 44"/><path d="M100 132 L100 110"/></g>
+<g class="lbl" stroke="none" fill="#2f2f35" font-size="15" font-weight="700" text-anchor="middle"><text x="150" y="34">止めねじは頭がねじ切れるまでしめる</text><text x="100" y="104">ねじなし電線管</text><text x="224" y="222">ボックスコネクタ</text><text x="366" y="160" font-size="13">ボックス</text></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="14" font-weight="700"><text x="20" y="262">ねじを切らない金属の管。止めねじでとめる</text></g>
+</g></svg>

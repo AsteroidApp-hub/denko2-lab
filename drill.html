@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗記ドリル｜電工二種ラボ</title>
+<meta name="description" content="施工・検査・法令の、覚えれば取れる問題を一問一答でくり返すドリル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="learn">
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <div class="crumb"><span class="tag" style="--c:var(--green)">覚えれば取れる</span><span id="count"></span></div>
+      <h1>暗記ドリル</h1>
+      <p class="lead">施工・検査・法令は、決まりと数字を覚えれば点になる分野です。1回10問。まちがえた問題は、次の回に先に出てきます。</p>
+    </div>
+    <img class="illust" src="assets/illust/electrician.svg" alt="">
+  </div>
+  <div class="wrap zukan" id="view"></div>
+</main>
+
+<script src="js/glossary.js"></script>
+<script src="js/common.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/drill.js"></script>
+<script>
+(function () {
+  const view = document.getElementById("view");
+  const KANA = ["イ", "ロ", "ハ", "ニ"];
+  const CAT_COLOR = { work: "var(--sky)", inspect: "var(--green)", law: "var(--purple)" };
+  /* 記録：{ id: { ok, ng, streak } }。2回つづけて正解で「おぼえた」 */
+  const rec = () => Store.get("drill", {});
+  const known = id => (rec()[id] || {}).streak >= 2;
+  const missed = id => { const r = rec()[id]; return r && r.streak === 0 && r.ng > 0; };
+  function mark(id, ok) {
+    const m = rec(); const r = m[id] || { ok: 0, ng: 0, streak: 0 };
+    if (ok) { r.ok++; r.streak++; } else { r.ng++; r.streak = 0; }
+    m[id] = r; Store.set("drill", m);
+  }
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const lessonTitle = id => (LESSONS.find(l => l.id === id) || {}).title;
+
+  /* ---------- メニュー ---------- */
+  function renderMenu() {
+    document.title = "暗記ドリル｜電工二種ラボ";
+    const stat = cat => {
+      const qs = DRILL.filter(q => !cat || q.cat === cat);
+      return { n: qs.length, k: qs.filter(q => known(q.id)).length, m: qs.filter(q => missed(q.id)).length };
+    };
+    const card = (cat, title, sub, c) => {
+      const s = stat(cat);
+      return `<div class="sbox dr-card" style="--c:${c}">
+        <div class="t"><span class="ttl">${title}</span><span class="d">${sub}</span>
+          <div class="dr-prog"><div class="bar"><span style="width:${s.k / s.n * 100}%"></span></div><span>おぼえた ${s.k} / ${s.n}</span></div></div>
+        <div class="dr-btns">
+          <button class="btn btn-primary btn-sm" type="button" data-start="${cat || "all"}">10問とく</button>
+          ${s.m ? `<button class="btn btn-sm" type="button" data-start="${cat || "all"}" data-wrong="1">まちがえた ${s.m}問</button>` : ""}
+        </div></div>`;
+    };
+    view.innerHTML = `<div class="dr-menu">
+      ${card("work", "施工", "工事の種類・支持点の間かく・電線の接続・接地工事", CAT_COLOR.work)}
+      ${card("inspect", "検査・測定", "絶縁抵抗の値・検査の順番・測定器の使い方", CAT_COLOR.inspect)}
+      ${card("law", "法令", "電気工事士法・電気用品安全法・電気工事業法・電圧の区分", CAT_COLOR.law)}
+      ${card(null, "ぜんぶまぜる", "3つの分野から、まだ覚えていない問題を中心に", "var(--orange)")}
+    </div>
+    <details class="fk-ref" style="margin-top:24px"><summary>問題の一覧を見る（${DRILL.length}問）</summary>
+      ${Object.keys(DRILL_CATS).map(c => `<h3 class="dr-h">${DRILL_CATS[c]}</h3><ol class="dr-list">${DRILL.filter(q => q.cat === c).map(q => `<li>${known(q.id) ? '<span class="chip ok">おぼえた</span> ' : ""}${esc(q.q)}<br><b>${esc(q.choices[q.ans])}</b></li>`).join("")}</ol>`).join("")}
+    </details>`;
+    view.querySelectorAll("[data-start]").forEach(b => b.onclick = () => start(b.dataset.start, !!b.dataset.wrong));
+  }
+
+  /* ---------- 出題 ---------- */
+  let st = null;
+  function start(cat, wrongOnly) {
+    let pool = DRILL.filter(q => cat === "all" || q.cat === cat);
+    if (wrongOnly) pool = pool.filter(q => missed(q.id));
+    // まちがえた → まだ解いていない → 途中 → おぼえた の順に優先
+    const rank = q => missed(q.id) ? 0 : !rec()[q.id] ? 1 : known(q.id) ? 3 : 2;
+    pool = shuffle(pool).sort((a, b) => rank(a) - rank(b)).slice(0, 10);
+    st = { cat, qs: pool.map(q => ({ q, order: shuffle(q.choices.map((_, i) => i)) })), i: 0, ok: 0, wrong: [] };
+    renderQ(); window.scrollTo(0, 0);
+  }
+  function renderQ() {
+    const { qs, i } = st, { q, order } = qs[i];
+    document.title = `暗記ドリル ${i + 1}問目｜電工二種ラボ`;
+    view.innerHTML = `<div class="zq-wrap">
+      <div class="quiz-top"><span class="ttl">${st.cat === "all" ? "ぜんぶ" : DRILL_CATS[st.cat]}</span>
+        <div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="${qs.length}" aria-valuenow="${i + 1}"><span style="width:${(i + 1) / qs.length * 100}%"></span></div>
+        <span class="count">${i + 1} / ${qs.length}</span></div>
+      <section class="q-card zq"><div class="q-head"><h2 class="q-num">問 ${i + 1}</h2><span class="tag" style="--c:${CAT_COLOR[q.cat]}">${esc(q.topic)}</span></div>
+        <p class="zq-text">${esc(q.q)}</p></section>
+      <div class="zq-names dr-choices" role="group" aria-label="答えを選ぶ">${order.map((ci, k) => `<button type="button" data-c="${ci}"><span class="k">${KANA[k]}</span>${esc(q.choices[ci])}</button>`).join("")}</div>
+      <div id="fb"></div>
+      <div class="quiz-nav"><button class="btn has-arr-l" type="button" id="quit"><span class="arr l" style="--c:var(--ink-3)" aria-hidden="true"></span>やめる</button>
+        <button class="btn btn-primary has-arr" type="button" id="next" hidden>${i === qs.length - 1 ? "結果を見る" : "つぎの問題"}<span class="arr" aria-hidden="true"></span></button></div></div>`;
+    const group = view.querySelector(".dr-choices");
+    group.addEventListener("click", e => {
+      const b = e.target.closest("button[data-c]"); if (!b || group.dataset.done) return;
+      group.dataset.done = 1;
+      const ok = +b.dataset.c === q.ans;
+      mark(q.id, ok); if (ok) st.ok++; else st.wrong.push(q);
+      group.querySelectorAll("button").forEach(x => { x.disabled = true; if (+x.dataset.c === q.ans) x.classList.add("ok"); else if (x === b) x.classList.add("ng"); });
+      const lt = lessonTitle(q.lesson);
+      document.getElementById("fb").innerHTML = `<div class="feedback ${ok ? "ok" : "ng"}" aria-live="polite">
+        <div class="verdict">${ok ? "○ せいかい！" : `× おしい！ 正解は ${KANA[order.indexOf(q.ans)]}`}</div>
+        <div class="fb-body"><p>${esc(q.exp)}</p>
+        ${lt ? `<a class="pill-soft" href="learn.html#${q.lesson}">レッスンで復習：${esc(lt)}<span class="arr sm" aria-hidden="true"></span></a>` : ""}</div></div>`;
+      const nx = document.getElementById("next"); nx.hidden = false; nx.focus();
+    });
+    document.getElementById("next").onclick = () => { if (st.i === st.qs.length - 1) renderResult(); else { st.i++; renderQ(); } window.scrollTo(0, 0); };
+    document.getElementById("quit").onclick = () => { renderMenu(); window.scrollTo(0, 0); };
+  }
+  function renderResult() {
+    const { qs, ok, wrong, cat } = st;
+    view.innerHTML = `<div class="result-hero" style="margin-top:0">
+      <span class="tag" style="--c:var(--green)">暗記ドリル</span>
+      <div class="score">${ok}<small> / ${qs.length}問</small></div>
+      <p style="margin:0">${ok === qs.length ? "ぜんぶ正解！" : "まちがえた問題は、次の回に先に出てきます。"}</p>
+      ${wrong.length ? `<ol class="dr-list dr-wrong">${wrong.map(q => `<li>${esc(q.q)}<br><b>答え：${esc(q.choices[q.ans])}</b></li>`).join("")}</ol>` : ""}
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-primary has-arr" type="button" id="again">もう10問<span class="arr" aria-hidden="true"></span></button>
+        <button class="btn" type="button" id="menu">メニューにもどる</button>
+      </div></div>`;
+    document.getElementById("again").onclick = () => start(cat, false);
+    document.getElementById("menu").onclick = () => { renderMenu(); window.scrollTo(0, 0); };
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("count").textContent = `施工・検査・法令 ${DRILL.length}問`;
+    const h = location.hash.slice(1);
+    if (DRILL_CATS[h]) start(h, false); else renderMenu();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<g transform="translate(168 142) rotate(-14)"><rect x="6" y="-9" width="40" height="18" rx="4" fill="#cfd5dd"/><rect x="40" y="-14" width="175" height="28" rx="14" fill="#f5c518"/></g>
+<g transform="translate(168 158) rotate(14)"><rect x="6" y="-9" width="40" height="18" rx="4" fill="#cfd5dd"/><rect x="40" y="-14" width="175" height="28" rx="14" fill="#f5c518"/></g>
+<rect x="32" y="104" width="146" height="92" rx="14" fill="#cfd5dd"/>
+<path d="M32 150H178" fill="none"/>
+<g fill="#fff"><circle cx="56" cy="150" r="5"/><circle cx="82" cy="150" r="8"/><circle cx="112" cy="150" r="11"/><circle cx="146" cy="150" r="14"/></g>
+<circle cx="170" cy="150" r="9" fill="#9aa3ae"/>
+<g class="lbl" stroke="none" fill="#2f2f35" font-size="13" font-weight="700" text-anchor="middle"><text x="56" y="128">特小</text><text x="82" y="128">小</text><text x="112" y="128">中</text><text x="146" y="128">大</text></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="15" font-weight="700"><text x="250" y="262">柄が黄色</text><text x="40" y="232">穴（ダイス）の大きさで使い分ける</text></g>
+</g></svg>

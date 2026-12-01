@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>図記号ドリル｜電工二種ラボ</title>
+<meta name="description" content="配線図に出る図記号（照明・スイッチ・コンセント・ボックス・盤など）を、カードとクイズで覚える。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="learn">
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <div class="crumb"><span class="tag" style="--c:var(--navy)">第5章 配線図</span><span id="count"></span></div>
+      <h1>図記号ドリル</h1>
+      <p class="lead">配線図の後半20問は、図記号が読めることが前提です。形と、横に付く文字（傍記）の意味をセットで覚えましょう。</p>
+    </div>
+    <img class="illust" src="assets/illust/bulb.svg" alt="" style="height:120px">
+  </div>
+  <div class="wrap zukan">
+    <nav class="z-tabs" aria-label="表示の切りかえ">
+      <a href="kigou.html#" id="tab-list">一覧で見る</a>
+      <a href="kigou.html#quiz" id="tab-quiz">クイズで覚える</a>
+    </nav>
+    <div id="view"></div>
+    <p class="z-note">図記号は JIS C 0303（構内電気設備の配線用図記号）の形を、過去問の配線図で確かめて描いています。形がはっきり確かめられなかった記号は、まだ入れていません。</p>
+  </div>
+</main>
+
+<script src="js/glossary.js"></script>
+<script src="js/common.js"></script>
+<script src="js/symbols.js"></script>
+<script>
+(function () {
+  const view = document.getElementById("view");
+  const KANA = ["イ", "ロ", "ハ", "ニ"];
+  const CAT_COLOR = { light: "var(--mustard)", switch: "var(--sky)", outlet: "var(--pink)", box: "var(--green)", other: "var(--purple)" };
+  let filter = "all";
+  const rec = () => Store.get("kigou", {});
+  const known = id => (rec()[id] || {}).streak >= 2;
+  function mark(id, ok) {
+    const m = rec(); const r = m[id] || { ok: 0, ng: 0, streak: 0 };
+    if (ok) { r.ok++; r.streak++; } else { r.ng++; r.streak = 0; }
+    m[id] = r; Store.set("kigou", m);
+  }
+  const symBox = (s, cls = "k-sym") => `<div class="${cls}">${symSvg(s.draw, 180, 90)}</div>`;
+
+  function renderList() {
+    document.title = "図記号ドリル｜電工二種ラボ";
+    const cats = Object.keys(SYMBOL_CATS);
+    const knownN = SYMBOLS.filter(s => known(s.id)).length;
+    const items = SYMBOLS.filter(s => filter === "all" || s.cat === filter);
+    view.innerHTML = `
+      <div class="z-bar">
+        <div class="z-filter" role="group" aria-label="種類でしぼりこむ">
+          <button type="button" data-g="all" aria-pressed="${filter === "all"}">すべて <small>${SYMBOLS.length}</small></button>
+          ${cats.map(g => `<button type="button" data-g="${g}" style="--c:${CAT_COLOR[g]}" aria-pressed="${filter === g}">${SYMBOL_CATS[g]} <small>${SYMBOLS.filter(s => s.cat === g).length}</small></button>`).join("")}
+        </div>
+        <div class="z-known">おぼえた <b>${knownN}</b> / ${SYMBOLS.length}<div class="bar"><span style="width:${knownN / SYMBOLS.length * 100}%"></span></div></div>
+      </div>
+      <div class="k-grid">${items.map(s => `
+        <article class="z-card k-card" id="sym-${s.id}">
+          ${symBox(s)}
+          <div class="z-body">
+            <div class="z-meta"><span class="tag" style="--c:${CAT_COLOR[s.cat]}">${SYMBOL_CATS[s.cat]}</span>${known(s.id) ? '<span class="chip ok">おぼえた</span>' : ""}</div>
+            <h3>${esc(s.name)}</h3>
+            <p class="yomi">${esc(s.yomi)}</p>
+            <p class="use"><b>形：</b>${esc(s.tip)}</p>
+            <p class="use muted">${esc(s.exam)}</p>
+          </div>
+        </article>`).join("")}
+      </div>
+      <div class="center" style="padding-top:32px"><a class="btn btn-primary has-arr" href="kigou.html#quiz">クイズで覚える${arr()}</a></div>`;
+    view.querySelector(".z-filter").addEventListener("click", e => {
+      const b = e.target.closest("button[data-g]"); if (!b) return;
+      filter = b.dataset.g; renderList();
+    });
+  }
+
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let quiz = null;
+  function startQuiz() {
+    const pool = shuffle(SYMBOLS).sort((a, b) => known(a.id) - known(b.id)).slice(0, 10);
+    quiz = { i: 0, ok: 0, wrong: [], qs: pool.map((s, i) => {
+      const same = SYMBOLS.filter(x => x.id !== s.id && x.cat === s.cat), other = SYMBOLS.filter(x => x.id !== s.id && x.cat !== s.cat);
+      return { s, type: i % 2 ? "pick" : "name", choices: shuffle([s, ...shuffle(same).concat(shuffle(other)).slice(0, 3)]) };
+    }) };
+    renderQ();
+  }
+  function renderQ() {
+    document.title = "図記号クイズ｜電工二種ラボ";
+    const { qs, i } = quiz; const q = qs[i];
+    const head = `<div class="quiz-top"><span class="ttl">図記号クイズ</span>
+      <div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="${qs.length}" aria-valuenow="${i + 1}"><span style="width:${(i + 1) / qs.length * 100}%"></span></div>
+      <span class="count">${i + 1} / ${qs.length}</span></div>`;
+    const body = q.type === "name"
+      ? `<section class="q-card zq"><div class="q-head"><h2 class="q-num">問 ${i + 1}</h2><span class="zq-ask">この図記号は何？</span></div>${symBox(q.s, "k-sym big")}</section>
+         <div class="zq-names" role="group" aria-label="答えを選ぶ">${q.choices.map((c, k) => `<button type="button" data-id="${c.id}"><span class="k">${KANA[k]}</span>${esc(c.name)}</button>`).join("")}</div>`
+      : `<section class="q-card zq"><div class="q-head"><h2 class="q-num">問 ${i + 1}</h2><span class="zq-ask">「${esc(q.s.name)}」の図記号はどれ？</span></div></section>
+         <div class="zq-photos k-picks" role="group" aria-label="記号から選ぶ">${q.choices.map((c, k) => `<button type="button" data-id="${c.id}" aria-label="${KANA[k]}"><span class="k">${KANA[k]}</span>${symSvg(c.draw, 180, 90)}</button>`).join("")}</div>`;
+    view.innerHTML = `<div class="zq-wrap">${head}${body}<div id="fb"></div>
+      <div class="quiz-nav"><a class="btn has-arr-l" href="kigou.html#">${arr("var(--ink-3)", true)}一覧にもどる</a>
+      <button class="btn btn-primary has-arr" type="button" id="next" hidden>${i === qs.length - 1 ? "結果を見る" : "つぎの問題"}${arr()}</button></div></div>`;
+    const group = view.querySelector(".zq-names, .zq-photos");
+    group.addEventListener("click", e => {
+      const b = e.target.closest("button[data-id]"); if (!b || group.dataset.done) return;
+      group.dataset.done = 1;
+      const ok = b.dataset.id === q.s.id;
+      mark(q.s.id, ok); if (ok) quiz.ok++; else quiz.wrong.push(q.s);
+      group.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.id === q.s.id) x.classList.add("ok"); else if (x === b) x.classList.add("ng"); });
+      document.getElementById("fb").innerHTML = `<div class="feedback ${ok ? "ok" : "ng"}" aria-live="polite">
+        <div class="verdict">${ok ? "○ せいかい！" : `× おしい！ 正解は ${KANA[q.choices.indexOf(q.s)]}`}</div>
+        <div class="fb-body zq-fb">${symBox(q.s, "k-sym mini")}<div><p><b>${esc(q.s.name)}</b>（${esc(q.s.yomi)}）</p><p>形：${esc(q.s.tip)}</p><p class="muted">${esc(q.s.exam)}</p></div></div></div>`;
+      const nx = document.getElementById("next"); nx.hidden = false; nx.focus();
+    });
+    document.getElementById("next").onclick = () => { if (quiz.i === quiz.qs.length - 1) renderResult(); else { quiz.i++; renderQ(); } window.scrollTo(0, 0); };
+  }
+  function renderResult() {
+    const { qs, ok, wrong } = quiz;
+    view.innerHTML = `<div class="result-hero" style="margin-top:0">
+      <span class="tag" style="--c:var(--navy)">図記号クイズ</span>
+      <div class="score">${ok}<small> / ${qs.length}問</small></div>
+      <p style="margin:0">${ok === qs.length ? "ぜんぶ正解！" : "まちがえた記号を一覧で見直そう。"}</p>
+      ${wrong.length ? `<div class="zq-wrong"><p class="muted" style="margin:16px 0 8px;font-size:14px">まちがえたもの</p>${wrong.map(w => `<a class="cat-chip" style="--c:${CAT_COLOR[w.cat]}" href="kigou.html#sym-${w.id}">${esc(w.name)}</a>`).join("")}</div>` : ""}
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-primary has-arr" type="button" id="again">もう一回${arr()}</button>
+        <a class="btn has-arr-l" href="fukusen.html">${arr("var(--ink-3)", true)}複線図トレーニング</a>
+      </div></div>`;
+    document.getElementById("again").onclick = () => { startQuiz(); window.scrollTo(0, 0); };
+  }
+  function route() {
+    const h = location.hash.slice(1);
+    document.getElementById("tab-list").setAttribute("aria-current", h === "quiz" ? "false" : "page");
+    document.getElementById("tab-quiz").setAttribute("aria-current", h === "quiz" ? "page" : "false");
+    if (h === "quiz") { startQuiz(); return; }
+    if (h.startsWith("sym-")) filter = "all";
+    renderList();
+    if (h.startsWith("sym-")) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("count").textContent = `${SYMBOLS.length}記号`;
+    route();
+  });
+  window.addEventListener("hashchange", route);
+})();
+</script>
+</body>
+</html>

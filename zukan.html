@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写真で覚える図鑑｜電工二種ラボ</title>
+<meta name="description" content="第二種電気工事士の学科試験に出る工具・測定器・材料・器具を、写真とクイズで覚える図鑑。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="zukan">
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <div class="crumb"><span class="tag" style="--c:var(--sky)">写真で覚える</span><span id="count"></span></div>
+      <h1>工具・材料の図鑑</h1>
+      <p class="lead">試験では、写真を見て名前や使いみちを答える問題がたくさん出ます。図鑑で見て、クイズでくり返して覚えましょう。</p>
+    </div>
+    <img class="illust" src="assets/illust/tools.svg" alt="" style="height:140px">
+  </div>
+  <div class="wrap zukan">
+    <nav class="z-tabs" aria-label="表示の切りかえ">
+      <a href="zukan.html#" id="tab-list">図鑑で見る</a>
+      <a href="zukan.html#quiz" id="tab-quiz">クイズで覚える</a>
+    </nav>
+    <div id="view"></div>
+    <p class="z-note">写真は <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> で自由に使えるもの（パブリックドメイン・CC0・CC BY・CC BY-SA）を、640pxに縮小して使っています。作者とライセンスは各写真の下に書いています。日本の電気工事に特有で自由に使える写真が見つからなかったものは、形の特徴がわかる線画にしています。</p>
+  </div>
+</main>
+
+<script src="js/glossary.js"></script>
+<script src="js/common.js"></script>
+<script src="js/photos.js"></script>
+<script>
+(function () {
+  const view = document.getElementById("view");
+  const KANA = ["イ", "ロ", "ハ", "ニ"];
+  const WITH_PHOTO = PHOTO_ITEMS.filter(x => x.img);
+  const GROUP_COLOR = { tool: "var(--sky)", meter: "var(--green)", material: "var(--orange)", device: "var(--pink)" };
+  const CAMERA_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M9 4h6l2 3h3a2 2 0 0 1 2 2v9"/><path d="M19 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3"/><circle cx="12" cy="13" r="3"/></svg>';
+  let filter = "all";
+
+  /* 覚えた記録：{ id: { ok, ng, streak } }。2回つづけて正解で「おぼえた」 */
+  const rec = () => Store.get("photo", {});
+  const known = id => (rec()[id] || {}).streak >= 2;
+  function mark(id, ok) {
+    const m = rec(); const r = m[id] || { ok: 0, ng: 0, streak: 0 };
+    if (ok) { r.ok++; r.streak++; } else { r.ng++; r.streak = 0; }
+    m[id] = r; Store.set("photo", m);
+  }
+
+  function credit(it) {
+    if (it.fig) return '<p class="credit">図：このサイトで描いた線画（自由に使える写真が見つからなかったため）</p>';
+    const c = it.credit;
+    return `<p class="credit">写真：<a href="${c.page}" target="_blank" rel="noopener">${esc(c.artist || "Wikimedia Commons")}</a>／${c.licenseUrl ? `<a href="${c.licenseUrl}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license)}</p>`;
+  }
+  // quiz=true のときは線画の説明文字を隠す（SVG 側の #q:target）。答えが図の文字でわからないように
+  const src = (it, quiz) => it.img + (quiz && it.fig ? "#q" : "");
+  const photoBox = (it, cls = "z-photo", quiz = false) => it.img
+    ? `<div class="${cls}"${cls === "z-photo" ? ` role="button" tabindex="0" aria-label="${esc(it.name)}を大きく見る"` : ""}><img src="${src(it, quiz)}" alt="${quiz ? "問題の" + (it.fig ? "図" : "写真") : esc(it.name) + "の" + (it.fig ? "図" : "写真")}" loading="lazy"></div>`
+    : `<div class="${cls} none">${CAMERA_OFF}<span>写真じゅんび中</span></div>`;
+
+  /* ---------- 図鑑 ---------- */
+  function renderList() {
+    document.title = "写真で覚える図鑑｜電工二種ラボ";
+    const groups = Object.keys(PHOTO_GROUPS);
+    const knownN = WITH_PHOTO.filter(x => known(x.id)).length;
+    const items = PHOTO_ITEMS.filter(x => filter === "all" || x.group === filter);
+    view.innerHTML = `
+      <div class="z-bar">
+        <div class="z-filter" role="group" aria-label="種類でしぼりこむ">
+          <button type="button" data-g="all" aria-pressed="${filter === "all"}">すべて <small>${PHOTO_ITEMS.length}</small></button>
+          ${groups.map(g => `<button type="button" data-g="${g}" style="--c:${GROUP_COLOR[g]}" aria-pressed="${filter === g}">${PHOTO_GROUPS[g]} <small>${PHOTO_ITEMS.filter(x => x.group === g).length}</small></button>`).join("")}
+        </div>
+        <div class="z-known">おぼえた <b>${knownN}</b> / ${WITH_PHOTO.length}<div class="bar"><span style="width:${knownN / WITH_PHOTO.length * 100}%"></span></div></div>
+      </div>
+      <div class="z-grid">${items.map(it => `
+        <article class="z-card${it.img ? "" : " no-photo"}${it.fig ? " is-fig" : ""}" id="item-${it.id}">
+          ${photoBox(it)}
+          <div class="z-body">
+            <div class="z-meta"><span class="tag" style="--c:${GROUP_COLOR[it.group]}">${PHOTO_GROUPS[it.group]}</span>${known(it.id) ? '<span class="chip ok">おぼえた</span>' : ""}</div>
+            <h3>${esc(it.name)}</h3>
+            <p class="yomi">${esc(it.yomi)}</p>
+            <p class="use">${esc(it.use)}</p>
+            <details><summary>見分けるコツ・試験では</summary>
+              <dl><dt>見分けるコツ</dt><dd>${esc(it.tip)}</dd><dt>試験では</dt><dd>${esc(it.exam)}</dd></dl>
+            </details>
+            ${it.img ? credit(it) : '<p class="credit">自由に使える写真をさがしています。</p>'}
+          </div>
+        </article>`).join("")}
+      </div>
+      <div class="center" style="padding-top:32px"><a class="btn btn-primary has-arr" href="zukan.html#quiz">クイズで覚える${arr()}</a></div>`;
+    view.querySelector(".z-grid").addEventListener("click", e => {
+      const ph = e.target.closest(".z-photo:not(.none)"); if (!ph) return;
+      const it = PHOTO_ITEMS.find(x => x.id === ph.closest(".z-card").id.slice(5));
+      openViewer(it.img, it.name);
+    });
+    view.querySelector(".z-grid").addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches(".z-photo")) { e.preventDefault(); e.target.click(); }
+    });
+    view.querySelector(".z-filter").addEventListener("click", e => {
+      const b = e.target.closest("button[data-g]"); if (!b) return;
+      filter = b.dataset.g; renderList();
+    });
+  }
+
+  /* ---------- クイズ ---------- */
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const firstSentence = s => s.split("。")[0] + "。";
+  function makeRound() {
+    // まだ覚えていないものを先に
+    const pool = shuffle(WITH_PHOTO).sort((a, b) => known(a.id) - known(b.id));
+    return pool.slice(0, 10).map((it, i) => {
+      const type = i % 2 ? "pick" : "name";
+      // 写真を選ぶ問題は、写真どうし・線画どうしで選択肢をそろえる（見た目で答えがわからないように）
+      const base = WITH_PHOTO.filter(x => x.id !== it.id && (type === "name" || !!x.fig === !!it.fig));
+      const same = base.filter(x => x.group === it.group), other = base.filter(x => x.group !== it.group);
+      const wrong = shuffle(same).concat(shuffle(other)).slice(0, 3);
+      return { it, type, choices: shuffle([it, ...wrong]) };
+    });
+  }
+  let quiz = null;
+  function startQuiz() { quiz = { qs: makeRound(), i: 0, ok: 0, wrong: [] }; renderQ(); }
+
+  function renderQ() {
+    document.title = "写真クイズ｜電工二種ラボ";
+    const { qs, i } = quiz; const q = qs[i];
+    const head = `<div class="quiz-top"><span class="ttl">写真クイズ</span>
+      <div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="${qs.length}" aria-valuenow="${i + 1}"><span style="width:${(i + 1) / qs.length * 100}%"></span></div>
+      <span class="count">${i + 1} / ${qs.length}</span></div>`;
+    const body = q.type === "name"
+      ? `<section class="q-card zq"><div class="q-head"><h2 class="q-num">問 ${i + 1}</h2><span class="zq-ask">この${q.it.fig ? "図" : "写真"}は何？</span></div>
+          ${photoBox(q.it, "zq-photo", true)}
+        </section>
+        <div class="zq-names" role="group" aria-label="答えを選ぶ">${q.choices.map((c, k) => `<button type="button" data-id="${c.id}"><span class="k">${KANA[k]}</span>${esc(c.name)}</button>`).join("")}</div>`
+      : `<section class="q-card zq"><div class="q-head"><h2 class="q-num">問 ${i + 1}</h2><span class="zq-ask">説明に合うものはどれ？</span></div>
+          <p class="zq-text">${esc(firstSentence(q.it.use))}</p>
+        </section>
+        <div class="zq-photos" role="group" aria-label="写真から選ぶ">${q.choices.map((c, k) => `<button type="button" data-id="${c.id}" aria-label="${KANA[k]}"><span class="k">${KANA[k]}</span><img src="${src(c, true)}" alt=""></button>`).join("")}</div>`;
+    view.innerHTML = `<div class="zq-wrap">${head}${body}<div id="fb"></div>
+      <div class="quiz-nav"><a class="btn has-arr-l" href="zukan.html#">${arr("var(--ink-3)", true)}図鑑にもどる</a>
+      <button class="btn btn-primary has-arr" type="button" id="next" hidden>${i === qs.length - 1 ? "結果を見る" : "つぎの問題"}${arr()}</button></div></div>`;
+
+    const group = view.querySelector(".zq-names, .zq-photos");
+    group.addEventListener("click", e => {
+      const b = e.target.closest("button[data-id]"); if (!b || group.dataset.done) return;
+      group.dataset.done = 1;
+      const ok = b.dataset.id === q.it.id;
+      mark(q.it.id, ok); if (ok) quiz.ok++; else quiz.wrong.push(q.it);
+      group.querySelectorAll("button").forEach(x => {
+        x.disabled = true;
+        if (x.dataset.id === q.it.id) x.classList.add("ok"); else if (x === b) x.classList.add("ng");
+      });
+      const right = KANA[q.choices.indexOf(q.it)];
+      document.getElementById("fb").innerHTML = `<div class="feedback ${ok ? "ok" : "ng"}" aria-live="polite">
+        <div class="verdict">${ok ? "○ せいかい！" : `× おしい！ 正解は ${right}`}</div>
+        <div class="fb-body zq-fb">
+          ${q.type === "pick" ? photoBox(q.it, "zq-mini") : ""}
+          <div><p><b>${esc(q.it.name)}</b>（${esc(q.it.yomi)}）</p><p>${esc(q.it.use)}</p><p class="muted">見分けるコツ：${esc(q.it.tip)}</p></div>
+        </div></div>`;
+      const nx = document.getElementById("next"); nx.hidden = false; nx.focus();
+    });
+    document.getElementById("next").onclick = () => {
+      if (quiz.i === quiz.qs.length - 1) renderResult(); else { quiz.i++; renderQ(); }
+      window.scrollTo(0, 0);
+    };
+  }
+
+  function renderResult() {
+    const { qs, ok, wrong } = quiz;
+    view.innerHTML = `<div class="result-hero" style="margin-top:0">
+      <span class="tag" style="--c:var(--sky)">写真クイズ</span>
+      <div class="score">${ok}<small> / ${qs.length}問</small></div>
+      <p style="margin:0">${ok === qs.length ? "ぜんぶ正解！ すごい！" : ok >= qs.length * 0.6 ? "いい調子！ まちがえたものを図鑑で見直そう。" : "まちがえたものを図鑑で見てから、もう一回やってみよう。"}</p>
+      ${wrong.length ? `<div class="zq-wrong"><p class="muted" style="margin:16px 0 8px;font-size:14px">まちがえたもの</p>${wrong.map(w => `<a class="cat-chip" style="--c:${GROUP_COLOR[w.group]}" href="zukan.html#item-${w.id}">${esc(w.name)}</a>`).join("")}</div>` : ""}
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-primary has-arr" type="button" id="again">もう一回${arr()}</button>
+        <a class="btn has-arr-l" href="zukan.html#">${arr("var(--ink-3)", true)}図鑑にもどる</a>
+      </div></div>`;
+    document.getElementById("again").onclick = () => { startQuiz(); window.scrollTo(0, 0); };
+  }
+
+  function route() {
+    const h = location.hash.slice(1);
+    document.getElementById("tab-list").setAttribute("aria-current", h === "quiz" ? "false" : "page");
+    document.getElementById("tab-quiz").setAttribute("aria-current", h === "quiz" ? "page" : "false");
+    if (h === "quiz") { startQuiz(); window.scrollTo(0, 0); return; }
+    if (h.startsWith("item-")) filter = "all";
+    renderList();
+    if (h.startsWith("item-")) { const el = document.getElementById(h); if (el) { el.scrollIntoView(); el.querySelector("details").open = true; } }
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    const figN = PHOTO_ITEMS.filter(x => x.fig).length;
+    document.getElementById("count").textContent = `${PHOTO_ITEMS.length}品目（写真 ${WITH_PHOTO.length - figN}・線画 ${figN}）`;
+    route();
+  });
+  window.addEventListener("hashchange", route);
+})();
+</script>
+</body>
+</html>

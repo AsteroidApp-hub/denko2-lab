@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学習レッスン｜電工二種ラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="learn">
+
+<main>
+  <div class="wrap page-head" id="head"></div>
+  <div class="wrap learn-layout">
+    <button class="btn sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">レッスン一覧を開く</button>
+    <aside class="sidebar" id="sidebar" aria-label="レッスン一覧"></aside>
+    <div class="article" id="main"></div>
+  </div>
+</main>
+
+<script src="js/glossary.js"></script>
+<script src="js/common.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/exams/r8-shimo.js"></script>
+<script src="js/exams/r8-kami.js"></script>
+<script src="js/exams/r7-shimo.js"></script>
+<script src="js/exams/r7-kami.js"></script>
+<script src="js/exams/r6-shimo.js"></script>
+<script src="js/exams/r6-kami.js"></script>
+<script src="js/exams/r5-shimo-am.js"></script>
+<script src="js/exams/r5-shimo-pm.js"></script>
+<script src="js/exams/r5-kami-am.js"></script>
+<script src="js/exams/r5-kami-pm.js"></script>
+<script src="js/exams/r4-shimo-am.js"></script>
+<script src="js/exams/r4-shimo-pm.js"></script>
+<script src="js/exams/r4-kami-am.js"></script>
+<script src="js/exams/r4-kami-pm.js"></script>
+<script src="js/exams/r3-shimo-am.js"></script>
+<script src="js/exams/r3-shimo-pm.js"></script>
+<script src="js/exams/r3-kami-am.js"></script>
+<script src="js/exams/r3-kami-pm.js"></script>
+<script src="js/exams/r2-shimo-am.js"></script>
+<script src="js/exams/r2-shimo-pm.js"></script>
+<script>
+(function () {
+  const sidebar = document.getElementById("sidebar");
+  const main = document.getElementById("main");
+  const head = document.getElementById("head");
+  const toggle = document.querySelector(".sidebar-toggle");
+  const KANA = ["イ", "ロ", "ハ", "ニ", "ホ"];
+  const ILL = '<img class="illust" src="assets/illust/electrician.svg" alt="">';
+  toggle.addEventListener("click", () => {
+    const open = sidebar.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+    toggle.textContent = open ? "レッスン一覧を閉じる" : "レッスン一覧を開く";
+  });
+
+  function renderSidebar(current) {
+    const done = Progress.lessons();
+    sidebar.innerHTML = `<a href="learn.html#"${!current ? ' aria-current="page"' : ""}><span class="dot"></span>コース一覧</a><a href="yougo.html"><span class="dot"></span>用語集</a>` +
+      CHAPTERS.map(ch => `<h4 style="--c:${CH_COLOR[ch.id]}">第${ch.no}章　${esc(ch.title)}</h4>` +
+        LESSONS.filter(l => l.ch === ch.id).map(l =>
+          `<a href="#${l.id}"${l.id === current ? ' aria-current="page"' : ""}${done[l.id] && l.id !== current ? ' class="done"' : ""}><span class="dot${done[l.id] ? " done" : ""}"></span>${esc(l.title)}${done[l.id] ? '<span class="sr-only">（完了）</span>' : ""}</a>`
+        ).join("")).join("");
+  }
+
+  function renderList() {
+    const done = Progress.lessons();
+    head.innerHTML = `<div><div class="crumb"><span class="tag" style="--c:var(--blue)">コース一覧</span>全${LESSONS.length}レッスン</div>
+      <h1>学習コース</h1>
+      <p class="lead">1レッスン10分ほどで読めます。最後の「理解度チェック」で確かめてから次へ進みましょう。</p></div>${ILL}`;
+    main.innerHTML = `<div class="course-list">` +
+      CHAPTERS.map(ch => `<section class="chapter-sec" style="--c:${CH_COLOR[ch.id]}"><h2>第${ch.no}章　${esc(ch.title)}</h2><p>${esc(ch.desc)}</p>
+        <div class="lesson-grid">` + LESSONS.filter(l => l.ch === ch.id).map(l => `
+          <a class="sbox lesson-card" href="#${l.id}">
+            <span class="t">${esc(l.title)}</span><span class="d">${esc(l.lead)}</span>
+            ${done[l.id] ? '<span class="chip ok">完了</span>' : ""}
+          </a>`).join("") + `</div></section>`).join("") + `</div>`;
+  }
+
+  function renderLesson(l) {
+    const idx = LESSONS.indexOf(l);
+    const prev = LESSONS[idx - 1], next = LESSONS[idx + 1];
+    const ch = CHAPTERS.find(c => c.id === l.ch);
+    const inCh = LESSONS.filter(x => x.ch === ch.id);
+    const done = Progress.lessons()[l.id];
+    // 関連する過去問は全年度のデータ（各問の lesson）から自動で集める
+    const answers = Progress.answers();
+    const past = pastFor(l.id).map(({ exam, qs }) =>
+      `<div class="past-row"><span class="past-title">${esc(exam.title)}</span><div class="past-links">` +
+      qs.map(q => {
+        const a = answers[exam.id + ":" + q.n];
+        const cls = a ? (a.ok ? " ok" : " ng") : "";
+        return `<a class="past-q${cls}" href="exam.html?exam=${exam.id}&set=q-${q.n}">問${q.n}${a ? `<span class="sr-only">（${a.ok ? "正解済み" : "まちがえた"}）</span>` : ""}</a>`;
+      }).join("") + `</div></div>`).join("");
+    head.innerHTML = `<div><div class="crumb"><span class="tag" style="--c:${CH_COLOR[ch.id]}">第${ch.no}章 ${esc(ch.title)}</span>レッスン ${inCh.indexOf(l) + 1} / ${inCh.length}</div>
+      <h1>${esc(l.title)}</h1><p class="lead">${esc(l.lead)}</p></div>${ILL}`;
+    const nextLabel = next ? (done ? "次へすすむ" : "できた！次へすすむ") : (done ? "過去問へすすむ" : "できた！過去問へ");
+    main.innerHTML = `
+      <div class="prose">${l.body}</div>
+      ${({ construction: "work", grounding: "work", sleeve: "work", inspection: "inspect", law: "law" })[l.id] ? `<p style="margin:24px 0 0"><a class="pill-soft" href="drill.html#${({ construction: "work", grounding: "work", sleeve: "work", inspection: "inspect", law: "law" })[l.id]}">暗記ドリルで覚える（${({ construction: "施工", grounding: "施工", sleeve: "施工", inspection: "検査・測定", law: "法令" })[l.id]}）<span class="arr sm" aria-hidden="true"></span></a></p>` : ""}
+      ${["symbols", "sleeve"].includes(l.id) ? `<p style="margin:24px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="pill-soft" href="fukusen.html">複線図トレーニングで練習する<span class="arr sm" aria-hidden="true"></span></a>${l.id === "symbols" ? `<a class="pill-soft" href="kigou.html">図記号ドリルで覚える<span class="arr sm" aria-hidden="true"></span></a>` : ""}</p>` : ""}
+      ${["construction", "inspection", "sleeve", "symbols"].includes(l.id) ? `<p style="margin:24px 0 0"><a class="pill-soft" href="zukan.html">${ICON.camera}工具・材料・器具を写真で覚える（図鑑）<span class="arr sm" aria-hidden="true"></span></a></p>` : ""}
+      ${l.quiz && l.quiz.length ? `<section class="check"><h3>${ICON.bulb}理解度チェック</h3><div class="check-body">${l.quiz.map((q, i) => `
+        <div class="mini-q" data-i="${i}"><div class="q">Q${i + 1}. ${esc(q.q)}</div>
+          <div class="mini-choices">${q.choices.map((c, j) => `<button type="button" data-j="${j}" data-k="${KANA[j]}">${esc(c)}</button>`).join("")}</div>
+          <div class="mini-exp" hidden aria-live="polite"></div></div>`).join("")}</div></section>` : ""}
+      ${past ? `<section class="check plain"><h3>この単元の過去問</h3><div class="check-body"><p class="muted" style="margin:12px 0 4px;font-size:14px">本番の問題で力試し。緑は正解済み、赤はまちがえた問題です。</p>${past}</div></section>` : ""}
+      <div class="article-foot">
+        ${prev ? `<a class="btn has-arr-l" href="#${prev.id}">${arr("var(--ink-3)", true)}${esc(prev.title)}</a>` : "<span></span>"}
+        ${done ? `<button class="btn btn-sm done-btn is-done" type="button" id="undo-btn">✓ 完了済み（取り消す）</button>` : ""}
+        <button class="btn btn-primary has-arr" type="button" id="next-btn">${nextLabel}${arr()}</button>
+      </div>`;
+
+    main.querySelectorAll(".mini-q").forEach(box => {
+      const q = l.quiz[box.dataset.i];
+      box.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        const j = +b.dataset.j;
+        box.querySelectorAll("button").forEach((x, k) => {
+          x.disabled = true;
+          if (k === q.ans) x.classList.add("ok"); else if (k === j) x.classList.add("ng");
+        });
+        const ex = box.querySelector(".mini-exp");
+        ex.hidden = false; ex.innerHTML = (j === q.ans ? "<b>せいかい！</b> " : `<b>おしい！ 正解は ${KANA[q.ans]}</b> `) + esc(q.exp);
+      });
+    });
+    document.getElementById("next-btn").addEventListener("click", () => {
+      if (!done) Progress.setLesson(l.id, true);
+      if (next) location.hash = next.id; else location.href = "exam.html";
+    });
+    const undo = document.getElementById("undo-btn");
+    if (undo) undo.addEventListener("click", () => { Progress.setLesson(l.id, false); route(); });
+  }
+
+  function route() {
+    const id = location.hash.slice(1);
+    const l = LESSONS.find(x => x.id === id);
+    document.title = (l ? l.title : "学習コース") + "｜電工二種ラボ";
+    renderSidebar(l && l.id);
+    if (l) renderLesson(l); else renderList();
+    sidebar.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.textContent = "レッスン一覧を開く";
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  document.addEventListener("DOMContentLoaded", route);
+})();
+</script>
+</body>
+</html>

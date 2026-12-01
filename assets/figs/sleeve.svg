@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<path d="M30 120 V172 A15 6 0 0 0 60 172 V120" fill="#d9dde3"/><ellipse cx="45" cy="120" rx="15" ry="6" fill="#eef0f3"/><ellipse cx="45" cy="120" rx="9" ry="3" fill="#9aa3ae"/><path d="M84 112 V172 A20 8 0 0 0 124 172 V112" fill="#d9dde3"/><ellipse cx="104" cy="112" rx="20" ry="8" fill="#eef0f3"/><ellipse cx="104" cy="112" rx="14" ry="5" fill="#9aa3ae"/><path d="M148 104 V172 A26 10 0 0 0 200 172 V104" fill="#d9dde3"/><ellipse cx="174" cy="104" rx="26" ry="10" fill="#eef0f3"/><ellipse cx="174" cy="104" rx="20" ry="7" fill="#9aa3ae"/>
+<path d="M232 40 V118 M244 40 V118 M256 40 V118" stroke="#d6336c" stroke-width="5"/>
+<path d="M230 118 H260 V128 Q252 150 260 172 V182 H230 V172 Q238 150 230 128Z" fill="#d9dde3"/>
+<circle cx="245" cy="150" r="7" fill="none" stroke-width="2"/>
+<path d="M245 182 V196" stroke-width="4" stroke="#b87333"/>
+<g class="lbl" stroke="none" fill="#2f2f35" font-size="15" font-weight="700" text-anchor="middle"><text x="45" y="208">小</text><text x="104" y="208">中</text><text x="174" y="208">大</text><text x="320" y="140">しめつけると</text><text x="320" y="160">刻印がつく</text><text x="320" y="186" font-size="13">（「○」小 中 大）</text></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="14" font-weight="700"><text x="20" y="262">電線を入れて、圧着工具でしめつけてつなぐ金属のつつ</text></g>
+</g></svg>

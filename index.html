@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電工二種ラボ</title>
+<meta name="description" content="第二種電気工事士の学科試験を、電気の基礎から過去問まで初心者が順番に学べる学習サイト。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<main>
+  <div class="hero-wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="blob p" style="right:-120px;top:-140px;width:460px;height:420px" viewBox="-10 -10 210 210" aria-hidden="true"><path d="M60,10 C110,-10 190,20 190,80 C190,150 130,190 80,180 C20,170 -10,120 5,70 C15,35 30,20 60,10 Z"/></svg>
+      <svg class="blob y" style="left:-120px;bottom:-120px;width:480px;height:360px" viewBox="-10 -10 210 210" aria-hidden="true"><path d="M40,30 C80,-5 170,0 185,60 C200,120 160,185 100,180 C45,176 0,150 8,100 C14,70 10,55 40,30 Z"/></svg>
+      <svg class="blob b" style="left:34%;top:-170px;width:300px;height:240px" viewBox="-10 -10 210 210" aria-hidden="true"><path d="M40,30 C80,-5 170,0 185,60 C200,120 160,185 100,180 C45,176 0,150 8,100 C14,70 10,55 40,30 Z"/></svg>
+      <img class="illust hero-ill-l" src="assets/illust/electrician.svg" alt="">
+      <img class="illust hero-ill-r" src="assets/illust/bulb.svg" alt="">
+      <div class="hero-copy">
+        <span class="tag" style="--c:var(--mustard)">第二種電気工事士 学科試験たいさく</span>
+        <h1 id="hero-title">電気がはじめてでも、<br>ゼロから合格まで。</h1>
+        <p class="lead">オームの法則から配線図、そして本物の過去問まで。<br>短いレッスンを順番に進めるだけで、学科試験に必要な力が身につきます。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary has-arr" id="continue" href="learn.html"><span id="continue-label">レッスンをはじめる</span><span class="arr" aria-hidden="true"></span></a>
+          <a class="btn has-arr" href="exam.html">過去問をとく<span class="arr" style="--c:var(--pink)" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap intro">
+    <p id="intro-text">まずは第1章「電気の基礎」から。<br>1レッスン10分ほどで読めます。</p>
+    <a class="pill-soft" href="learn.html">レッスンの一覧を見る<span class="arr sm" aria-hidden="true"></span></a>
+  </section>
+
+  <section class="wrap section" style="padding-top:64px" aria-labelledby="t-progress">
+    <div class="k-title"><h2 id="t-progress">いまの進みぐあい</h2></div>
+    <div class="stats">
+      <div class="sbox stat" style="--c:var(--sky)">
+        <span class="label">レッスン</span>
+        <span class="value" id="st-lesson">0<small>/ 0</small></span>
+        <span class="sub" id="st-lesson-sub">まだ始めていません</span>
+      </div>
+      <div class="sbox stat" style="--c:var(--green)">
+        <span class="label">過去問の正答率</span>
+        <span class="value" id="st-rate">－<small>%</small></span>
+        <span class="sub" id="st-rate-sub">合格ラインは60%</span>
+      </div>
+      <div class="sbox stat" style="--c:var(--pink)">
+        <span class="label">試験日まで</span>
+        <span class="value" id="st-days">－<small>日</small></span>
+        <label class="sub">試験日：<input type="date" id="exam-date"></label>
+      </div>
+    </div>
+      <div class="sbox backup" id="backup" style="--c:var(--ink-3)">
+      <div class="t"><b>学習記録のバックアップ</b>
+        <span class="d">記録はこのブラウザの中だけに保存されています。ブラウザのデータを消したり、別のパソコン・タブレットで続けたりするときは、ファイルに保存して持っていけます。</span></div>
+      <div class="btns"><button class="btn btn-sm" type="button" id="bk-save">ファイルに保存</button>
+        <label class="btn btn-sm" for="bk-file">ファイルから読み込む</label><input type="file" id="bk-file" accept=".json,application/json" hidden></div>
+      <p class="bk-msg" id="bk-msg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:36px" aria-labelledby="t-next">
+    <div class="k-title"><h2 id="t-next">次にやること</h2></div>
+    <p class="muted center" style="font-size:14px;margin:0 0 16px">よく出るテーマの中から、あなたの記録をもとに選んでいます。</p>
+    <div class="next-grid" id="next"></div>
+    <p class="center" style="margin:16px 0 0"><a class="pill-soft" href="exam.html?topics">よく出るテーマをぜんぶ見る<span class="arr sm" aria-hidden="true"></span></a></p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="t-chapters">
+    <div class="k-title"><h2 id="t-chapters">章からまなぶ</h2><img class="illust" src="assets/illust/electrician.svg" alt=""></div>
+    <div class="chapters" id="chapters"></div>
+  </section>
+
+  <section class="wrap" style="padding-top:28px" aria-label="写真で覚える図鑑">
+    <a class="sbox zukan-entry" style="--c:var(--sky)" href="zukan.html">
+      <span class="t"><span class="tag" style="--c:var(--sky);align-self:flex-start">写真で覚える</span>
+        <span class="ttl">工具・材料の図鑑とクイズ</span>
+        <span class="d">写真を見て名前と使いみちを答える問題は、毎回たくさん出ます。図鑑で見て、クイズでくり返そう。</span></span>
+      <span class="thumbs" aria-hidden="true"><img src="assets/photos/bender.jpg" alt=""><img src="assets/photos/clamp.jpg" alt=""><img src="assets/photos/hikkake.jpg" alt=""><img src="assets/photos/megger.jpg" alt=""></span>
+    </a>
+    <div class="practice-row">
+      <a class="sbox" style="--c:var(--navy)" href="fukusen.html">
+        <span class="t"><span class="ttl">複線図トレーニング</span><span class="d">単線図から複線図を1手ずつかいて、リングスリーブ・差込形コネクタ・電線の本数を数える。</span></span>
+        <span class="arr" style="--c:var(--navy)" aria-hidden="true"></span>
+      </a>
+      <a class="sbox" style="--c:var(--teal)" href="kigou.html">
+        <span class="t"><span class="ttl">図記号ドリル</span><span class="d">照明・スイッチ・コンセント・盤などの図記号を、カードとクイズで覚える。</span></span>
+        <span class="arr" style="--c:var(--teal)" aria-hidden="true"></span>
+      </a>
+      <a class="sbox" style="--c:var(--green)" href="drill.html">
+        <span class="t"><span class="ttl">暗記ドリル</span><span class="d">施工・検査・法令の、覚えれば取れる問題を一問一答でくり返す。</span></span>
+        <span class="arr" style="--c:var(--green)" aria-hidden="true"></span>
+      </a>
+      <a class="sbox" style="--c:var(--blue)" href="yougo.html">
+        <span class="t"><span class="ttl">用語集</span><span class="d">むずかしい言葉の読みかたと意味。点線の言葉は、押すとその場で意味が出ます。</span></span>
+        <span class="arr" style="--c:var(--blue)" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:56px" aria-labelledby="t-cats">
+    <div class="k-title"><img class="illust" src="assets/illust/tools.svg" alt=""><h2 id="t-cats">分野からさがす</h2></div>
+    <div class="cat-links" id="cats"></div>
+    <p class="muted center" style="font-size:13px;margin:16px 0 0" id="cats-note"></p>
+  </section>
+
+  <section class="wrap section" style="padding-top:56px" aria-labelledby="t-exams">
+    <div class="k-title"><h2 id="t-exams">過去問にチャレンジ</h2><img class="illust" src="assets/illust/bulb.svg" alt=""></div>
+    <div class="practice-row" style="margin:0 0 28px">
+      <a class="sbox" style="--c:var(--pink)" href="exam.html?topics">
+        <span class="t"><span class="ttl">よく出るテーマから解く</span><span class="d">全回分の問題を「何がよく出るか」で分けました。毎回のように出るテーマから固めよう。</span></span>
+        <span class="arr" style="--c:var(--pink)" aria-hidden="true"></span>
+      </a>
+      <a class="sbox" style="--c:var(--navy)" href="exam.html?mock">
+        <span class="t"><span class="ttl">模擬試験（50問・120分）</span><span class="d">いろいろな年度から本番と同じ形で50問。1問ずつ画面で解き、最後に答え合わせ。</span></span>
+        <span class="arr" style="--c:var(--navy)" aria-hidden="true"></span>
+      </a>
+    </div>
+    <div class="exam-cards" id="exam-cards"></div>
+    <div class="center" style="padding-top:36px">
+      <a class="btn btn-primary has-arr" href="exam.html"><span id="all-exams">すべての過去問を見る</span><span class="arr" aria-hidden="true"></span></a>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-facts">
+    <div class="wrap">
+      <h2 id="t-facts">学科試験のかたち</h2>
+      <div class="facts">
+        <div class="fact" style="--c:var(--pink)"><b>50問</b><span>ぜんぶ4択（イ・ロ・ハ・ニ）</span></div>
+        <div class="fact" style="--c:var(--mustard)"><b>30＋20</b><span>一般問題30問＋配線図20問</span></div>
+        <div class="fact" style="--c:var(--sky)"><b>1問2点</b><span>100点満点</span></div>
+        <div class="fact" style="--c:var(--green)"><b>60点</b><span>合格の目安（年度により調整あり）</span></div>
+      </div>
+      <p class="note-line">一般問題のうち計算は10問ほど。計算が苦手でも、暗記で取れる問題（材料・工具・法令・配線図）を固めれば60点に届きます。</p>
+    </div>
+  </section>
+</main>
+
+<script src="js/glossary.js"></script>
+<script src="js/common.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/exams/r8-shimo.js"></script>
+<script src="js/exams/r8-kami.js"></script>
+<script src="js/exams/r7-shimo.js"></script>
+<script src="js/exams/r7-kami.js"></script>
+<script src="js/exams/r6-shimo.js"></script>
+<script src="js/exams/r6-kami.js"></script>
+<script src="js/exams/r5-shimo-am.js"></script>
+<script src="js/exams/r5-shimo-pm.js"></script>
+<script src="js/exams/r5-kami-am.js"></script>
+<script src="js/exams/r5-kami-pm.js"></script>
+<script src="js/exams/r4-shimo-am.js"></script>
+<script src="js/exams/r4-shimo-pm.js"></script>
+<script src="js/exams/r4-kami-am.js"></script>
+<script src="js/exams/r4-kami-pm.js"></script>
+<script src="js/exams/r3-shimo-am.js"></script>
+<script src="js/exams/r3-shimo-pm.js"></script>
+<script src="js/exams/r3-kami-am.js"></script>
+<script src="js/exams/r3-kami-pm.js"></script>
+<script src="js/exams/r2-shimo-am.js"></script>
+<script src="js/exams/r2-shimo-pm.js"></script>
+<script src="js/topics.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const done = Progress.lessons();
+  const total = LESSONS.length;
+  const doneCount = LESSONS.filter(l => done[l.id]).length;
+  const next = LESSONS.find(l => !done[l.id]);
+  const exams = examList();
+
+  // 進みぐあい
+  document.getElementById("st-lesson").innerHTML = `${doneCount}<small>/ ${total}</small>`;
+  if (next) {
+    const ch = CHAPTERS.find(c => c.id === next.ch);
+    if (doneCount) document.getElementById("st-lesson-sub").textContent = `第${ch.no}章を学習中`;
+  } else document.getElementById("st-lesson-sub").textContent = "ぜんぶ終わりました";
+
+  // つづきから
+  const cont = document.getElementById("continue"), label = document.getElementById("continue-label");
+  const intro = document.getElementById("intro-text");
+  if (doneCount > 0 && next) {
+    const ch = CHAPTERS.find(c => c.id === next.ch);
+    const pos = LESSONS.filter(l => l.ch === ch.id).indexOf(next) + 1;
+    label.textContent = "つづきから学ぶ"; cont.href = "learn.html#" + next.id;
+    intro.innerHTML = `いまは「第${ch.no}章 ${esc(ch.title)}」の${pos}つ目のレッスンです。<br>つづきは「${esc(next.title)}」から。`;
+  } else if (!next) {
+    label.textContent = "過去問で仕上げる"; cont.href = "exam.html";
+    intro.innerHTML = "レッスンはぜんぶ終わりました。<br>あとは過去問で本番の力をつけましょう。";
+  }
+
+  // 正答率（全試験）
+  let d = 0, ok = 0;
+  exams.forEach(e => { const s = Progress.examStats(e.id); d += s.done; ok += s.ok; });
+  if (d) {
+    document.getElementById("st-rate").innerHTML = `${Math.round(ok / d * 100)}<small>%</small>`;
+    document.getElementById("st-rate-sub").textContent = `${d}問中 ${ok}問 正解（合格ラインは60%）`;
+  }
+
+  // バックアップ
+  const msg = document.getElementById("bk-msg");
+  document.getElementById("bk-save").onclick = () => {
+    const n = Backup.exportFile();
+    msg.textContent = `過去問${n}問ぶんの記録をファイルに保存しました（ダウンロードのフォルダを見てください）。`;
+  };
+  document.getElementById("bk-file").onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    file.text().then(text => {
+      if (!confirm("このファイルの記録を、いまの記録と合わせます。よろしいですか？")) return;
+      try {
+        const r = Backup.importText(text);
+        alert(`読み込みました。${r.savedAt ? new Date(r.savedAt).toLocaleDateString() + " に保存した記録です。" : ""}過去問の記録が${r.added}問ぶん増えました。`);
+        location.reload();
+      } catch (err) { msg.textContent = err.message; }
+    });
+    e.target.value = "";
+  };
+
+  // 次にやること
+  const nexts = nextTopics(3);
+  const WHY = {
+    weak: (r, p) => ["苦手", "var(--ng)", `正答率 ${p}%。まちがえた問題から解き直そう`, `&f=wrong`],
+    new: r => ["まだ", "var(--mustard)", `${r.nExam}回中${r.sets}回出ているテーマ。まずは解いてみよう`, ""],
+    more: (r, p) => ["もう少し", "var(--sky)", `正答率 ${p}%。80%をめざそう`, r.done < r.items.length ? "&f=todo" : ""]
+  };
+  document.getElementById("next").innerHTML = nexts.length ? nexts.map(({ row: r, why }) => {
+    const p = r.done ? Math.round(r.ok / r.done * 100) : 0;
+    const [tag, c, msg, f] = WHY[why](r, p);
+    return `<a class="sbox next-card" style="--c:${c}" href="exam.html?topic=${r.topic.id}${f}">
+      <span class="t"><span class="tag" style="--c:${c};align-self:flex-start">${tag}</span>
+        <span class="ttl">${esc(r.topic.name)}</span>
+        <span class="d">${esc(msg)}</span>
+        <span class="m">${r.items.length}問・解いた ${r.done}</span></span>
+      ${arr(c)}</a>`;
+  }).join("") : `<a class="sbox next-card" style="--c:var(--navy)" href="exam.html?mock">
+      <span class="t"><span class="tag" style="--c:var(--navy);align-self:flex-start">しあげ</span>
+        <span class="ttl">模擬試験で本番の練習</span>
+        <span class="d">よく出るテーマは、どれも正答率80%以上です。50問・120分の模擬試験で仕上げましょう。</span></span>
+      ${arr("var(--navy)")}</a>`;
+
+  // 試験日
+  const input = document.getElementById("exam-date");
+  function renderDays() {
+    const v = Store.get("examDate", "");
+    input.value = v;
+    const el = document.getElementById("st-days");
+    if (!v) { el.innerHTML = "－<small>日</small>"; return; }
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const days = Math.round((new Date(v + "T00:00:00") - today) / 86400000);
+    el.innerHTML = days >= 0 ? `${days}<small>日</small>` : `終了<small></small>`;
+  }
+  input.addEventListener("change", () => { Store.set("examDate", input.value); renderDays(); });
+  renderDays();
+
+  // 章
+  const chapters = document.getElementById("chapters");
+  const doneIcon = ICON.check;
+  CHAPTERS.forEach(ch => {
+    const ls = LESSONS.filter(l => l.ch === ch.id);
+    const c = ls.filter(l => done[l.id]).length;
+    const first = ls.find(l => !done[l.id]) || ls[0];
+    const all = c === ls.length;
+    chapters.insertAdjacentHTML("beforeend", `
+      <a class="sbox chapter-btn" style="--c:${CH_COLOR[ch.id]}" href="learn.html#${first.id}">
+        <span class="t"><span class="no">第${ch.no}章</span><span class="ttl">${esc(ch.title)}</span>
+          <span class="meta${all ? " done" : ""}">${all ? doneIcon + "ぜんぶおわり" : `${c} / ${ls.length} レッスン`}</span></span>
+        ${arr(CH_COLOR[ch.id])}
+      </a>`);
+  });
+  const s = { done: 0, total: 0 };
+  exams.forEach(e => { const x = Progress.examStats(e.id); s.done += x.done; s.total += x.total; });
+  chapters.insertAdjacentHTML("beforeend", `
+    <a class="sbox chapter-btn" style="--c:var(--orange)" href="exam.html">
+      <span class="t"><span class="no">しあげ</span><span class="ttl">過去問演習</span>
+        <span class="meta">${s.done} / ${s.total} 問</span></span>
+      ${arr("var(--orange)")}
+    </a>`);
+
+  // 分野（いちばん新しい回の分野別演習へ）
+  const latest = exams[0];
+  if (latest) {
+    document.getElementById("cats").innerHTML = Object.keys(CATS).map(c => {
+      const n = latest.questions.filter(q => q.cat === c).length;
+      return n ? `<a class="cat-link" style="--c:${CAT_COLOR[c]}" href="exam.html?exam=${latest.id}&set=cat-${c}">${CATS[c]}<small>${n}問</small></a>` : "";
+    }).join("");
+    document.getElementById("cats-note").textContent = `いちばん新しい「${latest.title}」の問題を、分野ごとに解けます。`;
+  }
+
+  // 過去問カード（新しい順に3回分）
+  document.getElementById("exam-cards").innerHTML = exams.slice(0, 3).map((e, i) => {
+    const st = Progress.examStats(e.id);
+    const tags = [];
+    if (i === 0) tags.push(["さいしん", "var(--pink)"]);
+    if (!st.done) tags.push(["まだ", "var(--ink-3)"]);
+    else {
+      tags.push([`${st.done} / ${st.total} 問`, st.done === st.total ? "var(--green)" : "var(--sky)"]);
+      tags.push([`正答率 ${Math.round(st.ok / st.done * 100)}%`, "var(--orange)"]);
+    }
+    return `<a class="exam-tile" href="exam.html?exam=${e.id}&set=all">
+      <span class="thumb" style="background-image:url('${e.diagram}')" role="img" aria-label="${esc(e.title)}の配線図"></span>
+      <span class="ttl">${esc(e.title)}｜50問・配線図つき</span>
+      <span class="tags">${tags.map(([t, c]) => `<span class="tag" style="--c:${c}">${t}</span>`).join("")}</span>
+    </a>`;
+  }).join("");
+  document.getElementById("all-exams").textContent = `すべての過去問を見る（${exams.length}回分）`;
+});
+</script>
+</body>
+</html>

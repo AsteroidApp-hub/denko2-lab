@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<path d="M6 150 H96" fill="none" stroke-width="5"/>
+<path d="M96 132 L130 122 L148 140 L130 162 L96 168 Z" fill="#f6a04d"/>
+<circle cx="132" cy="142" r="6" fill="#fff"/>
+<path d="M148 142 H196" fill="none" stroke="#9aa3ae" stroke-width="5"/>
+<rect x="196" y="116" width="58" height="56" rx="10" fill="#9aa3ae"/>
+<circle cx="225" cy="144" r="18" fill="#cfd5dd"/><circle cx="225" cy="144" r="6" fill="#fff"/>
+<path d="M254 136 L384 96 L388 108 L258 152Z" fill="#2f2f35"/>
+<path d="M196 144 Q172 186 196 208" fill="none" stroke="#9aa3ae" stroke-width="5"/>
+<path d="M196 208 Q206 222 194 228 Q182 232 180 220" fill="none" stroke="#2f2f35" stroke-width="4"/>
+<g class="lbl" fill="none" stroke="#55565e" stroke-width="1.5"><path d="M118 118 L104 84"/><path d="M330 104 L330 70"/></g>
+<g class="lbl" stroke="none" fill="#2f2f35" font-size="13" font-weight="700"><text x="60" y="78">電線をはさむ</text><text x="292" y="62">ハンドル</text></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="15" font-weight="700"><text x="20" y="262">ハンドルを動かしてワイヤを巻きとり、</text><text x="20" y="284">電線やメッセンジャワイヤのたるみを取る</text></g>
+</g></svg>

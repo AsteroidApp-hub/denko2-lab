@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<rect x="144" y="34" width="12" height="236" fill="#cfd5dd"/>
+<path d="M100 64 H200 V112 L192 120 L184 112 L176 120 L168 112 L160 120 L152 112 L144 120 L136 112 L128 120 L120 112 L112 120 L104 112 L100 116Z" fill="#9aa3ae"/>
+<rect x="34" y="134" width="232" height="12" fill="#e6e9ee"/>
+<path d="M96 160 H204 V214 H96Z" fill="#9aa3ae"/>
+<path d="M110 160 V200 H190 V160" fill="#e6e9ee"/>
+<path d="M126 226 H174 L184 240 L174 254 H126 L116 240Z" fill="#cfd5dd"/>
+<g class="lbl" fill="none" stroke="#55565e" stroke-width="1.5"><path d="M206 88 H286"/><path d="M268 140 H286"/><path d="M206 190 H286"/><path d="M186 240 H286"/></g>
+<g class="lbl" stroke="none" fill="#2f2f35" font-size="15" font-weight="700"><text x="292" y="93">パンチ（刃）</text><text x="292" y="145">金属の板</text><text x="292" y="195">ダイス（受け）</text><text x="292" y="245">ボルトでしめる</text></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="13" font-weight="700"><text x="20" y="290">上下ではさんで丸い穴をぬく（油圧式もある）</text></g>
+</g></svg>

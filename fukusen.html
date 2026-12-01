@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>複線図トレーニング｜電工二種ラボ</title>
+<meta name="description" content="単線図から複線図を1手ずつかいて、リングスリーブ・差込形コネクタ・電線の本数を数える練習。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="learn">
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <div class="crumb"><span class="tag" style="--c:var(--navy)">第5章 配線図</span>練習</div>
+      <h1>複線図トレーニング</h1>
+      <p class="lead">配線図（単線図）は、電線を1本の線にまとめて描いた図です。本当は何本の電線がどうつながるのかを描いたのが複線図。3つのルールで、1手ずつ描いてみましょう。</p>
+    </div>
+    <img class="illust" src="assets/illust/electrician.svg" alt="">
+  </div>
+
+  <div class="wrap fk-layout">
+    <div class="fk-main">
+      <nav class="fk-pick" aria-label="練習をえらぶ" id="pick"></nav>
+      <section class="fk-panel">
+        <h2 class="fk-h"><span class="n">1</span>問題の図（単線図）</h2>
+        <p class="fk-lead" id="lead"></p>
+        <div class="fk-svg" id="tansen"></div>
+      </section>
+      <section class="fk-panel">
+        <h2 class="fk-h"><span class="n">2</span>複線図をかく</h2>
+        <div class="fk-svg" id="fukusen"></div>
+        <div class="fk-step" aria-live="polite">
+          <div class="fk-dots" id="dots"></div>
+          <p id="stepText"></p>
+        </div>
+        <div class="fk-nav">
+          <button class="btn has-arr-l" type="button" id="prev"><span class="arr l" style="--c:var(--ink-3)" aria-hidden="true"></span>もどる</button>
+          <button class="btn btn-primary has-arr" type="button" id="next">つぎへ<span class="arr" aria-hidden="true"></span></button>
+        </div>
+        <div id="table"></div>
+      </section>
+      <section class="fk-panel" id="quizWrap" hidden>
+        <h2 class="fk-h"><span class="n">3</span>数えてみよう</h2>
+        <div id="quiz"></div>
+      </section>
+    </div>
+
+    <aside class="fk-side">
+      <div class="fk-rules">
+        <h3>複線図の3つのルール</h3>
+        <ol>
+          <li><b>白（接地側）</b>は、電源から<b>すべての電灯とコンセント</b>へ。</li>
+          <li><b>黒（非接地側）</b>は、電源から<b>スイッチとコンセント</b>へ。</li>
+          <li><b>スイッチから電灯</b>へつなぐ（帰り線）。3路・4路スイッチは、スイッチどうしを渡り線でつなぐ。</li>
+        </ol>
+        <h3>この図の見かた</h3>
+        <ul class="fk-legend">
+          <li><span class="sw w"></span>白線（接地側）</li>
+          <li><span class="sw k"></span>黒線（非接地側）</li>
+          <li><span class="sw r"></span>帰り線・渡り線</li>
+          <li><span class="dot"></span>接続点（ここで電線をつなぐ）</li>
+        </ul>
+        <p class="muted" style="font-size:13px;margin:8px 0 0">線が交わっているだけで●がないところは、つながっていません。</p>
+      </div>
+      <details class="fk-ref">
+        <summary>リングスリーブの選び方（表）</summary>
+        <table class="tbl">
+          <tr><th>電線の組み合わせ</th><th>スリーブ</th><th>刻印</th></tr>
+          <tr><td>1.6mm × 2本</td><td>小</td><td>○</td></tr>
+          <tr><td>1.6mm × 3〜4本</td><td>小</td><td>小</td></tr>
+          <tr><td>2.0mm × 2本</td><td>小</td><td>小</td></tr>
+          <tr><td>2.0mm × 1本 ＋ 1.6mm × 1〜2本</td><td>小</td><td>小</td></tr>
+          <tr><td>1.6mm × 5〜6本</td><td>中</td><td>中</td></tr>
+          <tr><td>2.0mm × 1本 ＋ 1.6mm × 3〜5本</td><td>中</td><td>中</td></tr>
+          <tr><td>2.0mm × 2本 ＋ 1.6mm × 1〜3本</td><td>中</td><td>中</td></tr>
+        </table>
+        <p class="muted" style="font-size:13px;margin:0">刻印「○」は1.6mm×2本のときだけ。差込形コネクタは、つなぐ本数と同じ「○本用」を使います。</p>
+      </details>
+    </aside>
+  </div>
+</main>
+
+<script src="js/glossary.js"></script>
+<script src="js/common.js"></script>
+<script src="js/symbols.js"></script>
+<script src="js/fukusen.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const KANA = ["イ", "ロ", "ハ", "ニ"];
+  const DEFAULT_STEP = {
+    0: "単線図と同じ場所に、電源・器具・ジョイントボックスを置きます。",
+    1: "ルール①　電源の白（接地側）を、すべての電灯とコンセントにつなぐ。",
+    2: "ルール②　電源の黒（非接地側）を、スイッチとコンセントにつなぐ。",
+    3: "ルール③　スイッチから電灯へつなぐ（帰り線）。",
+  };
+  let ex, step, last;
+  const done = () => Store.get("fukusen", {});
+
+  function stepText(i) {
+    if (i === last + 1) return "接続点（●）に番号をつけて数えます。1つの接続点で何本の電線をつなぐかで、リングスリーブの大きさと刻印、差込形コネクタの種類が決まります。";
+    return (ex.stepText && ex.stepText[i]) || DEFAULT_STEP[i] || "";
+  }
+  function renderPick() {
+    const d = done();
+    $("pick").innerHTML = FUKUSEN.map((e, i) => `<button type="button" data-i="${i}" aria-pressed="${e === ex}">
+      <span class="no">${i + 1}</span>${esc(e.title)}${d[e.id] ? '<span class="ok" aria-label="クリア">✓</span>' : ""}</button>`).join("");
+  }
+  function load(i) {
+    ex = FUKUSEN[i]; step = 0; last = Math.max(...ex.conns.map(c => c.step));
+    $("lead").textContent = ex.lead;
+    $("tansen").innerHTML = drawTansen(ex);
+    $("quizWrap").hidden = true; $("quiz").innerHTML = "";
+    renderPick(); renderStep();
+    try { history.replaceState(null, "", "#" + ex.id); } catch (e) {}
+  }
+  function renderStep() {
+    const count = step === last + 1;
+    $("fukusen").innerHTML = drawFukusen(ex, step, count);
+    $("stepText").textContent = stepText(step) + (step === 3 && ex.extra ? "　" + ex.extra : "");
+    $("dots").innerHTML = Array.from({ length: last + 2 }, (_, k) => `<span class="${k === step ? "on" : k < step ? "past" : ""}"></span>`).join("");
+    $("prev").disabled = step === 0;
+    $("next").hidden = count;
+    $("table").innerHTML = count ? table() : "";
+    if (count && $("quizWrap").hidden) { $("quizWrap").hidden = false; renderQuiz(); }
+  }
+  function table() {
+    const { rows } = analyze(ex);
+    const wires = r => [r.n20 ? `2.0mm×${r.n20}` : "", r.n16 ? `1.6mm×${r.n16}` : ""].filter(Boolean).join("＋");
+    return `<table class="tbl fk-table"><tr><th>接続点</th><th>つなぐ電線</th><th>リングスリーブ</th><th>刻印</th><th>差込形コネクタ</th></tr>
+      ${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.n}本（${wires(r)}）</td><td>${r.sleeve.size}</td><td>${r.sleeve.mark}</td><td>${r.n}本用</td></tr>`).join("")}</table>`;
+  }
+
+  /* ---------- クイズ ---------- */
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const sleeveStr = rows => {
+    const bySize = {}, byMark = {};
+    rows.forEach(r => { const s = sleeveFor(r.n16, r.n20); bySize[s.size] = (bySize[s.size] || 0) + 1; byMark[s.mark] = (byMark[s.mark] || 0) + 1; });
+    const sz = ["小", "中", "大"].filter(k => bySize[k]).map(k => `${k}${bySize[k]}個`).join("・");
+    const mk = ["○", "小", "中", "大"].filter(k => byMark[k]).map(k => `${k}${byMark[k]}`).join("・");
+    return `${sz}（刻印 ${mk}）`;
+  };
+  const connStr = rows => {
+    const c = {}; rows.forEach(r => c[r.n] = (c[r.n] || 0) + 1);
+    return Object.keys(c).sort().map(n => `${n}本用${c[n]}個`).join("・");
+  };
+  // まちがえやすい形を作って、選択肢にする
+  function variants(rows, fmt) {
+    const base = rows.map(r => ({ ...r }));
+    const v = [];
+    const add = rs => v.push(fmt(rs));
+    add(base.map(r => r.n === 2 ? r : { ...r, n: 2, n16: 2, n20: 0 }));            // ぜんぶ2本と思う（○ばかり）
+    add(base.map(r => ({ ...r, n16: r.n16 + r.n20, n20: 0 })));                          // 2.0mm を 1.6mm と思う
+    base.forEach((r, i) => { add(base.map((x, k) => k === i ? { ...x, n16: x.n16 + 1, n: x.n + 1 } : x)); });
+    base.forEach((r, i) => { if (r.n > 2) add(base.map((x, k) => k === i ? { ...x, n16: Math.max(0, x.n16 - 1), n: x.n - 1 } : x)); });
+    add(base.slice(1));                                                                   // 接続点を1つ数えわすれる
+    add(base.concat([{ n: 2, n16: 2, n20: 0 }]));                                         // 1つ多く数える
+    return v;
+  }
+  function choices(correct, pool) {
+    const wrong = shuffle([...new Set(pool)].filter(x => x !== correct)).slice(0, 3);
+    return shuffle([correct, ...wrong]);
+  }
+  function renderQuiz() {
+    const { rows } = analyze(ex);
+    const qdev = ex.devices.find(d => d.id === ex.q);
+    const cores = coresTo(ex, ex.q);
+    const label = ex.qLabel || (qdev.type === "outlet" ? "コンセント" : qdev.type === "lamp" ? "電灯" : "スイッチ「" + qdev.label + "」");
+    const qs = [
+      { q: `単線図の「？」の部分（ボックス〜${label}）の、最少の電線の本数は？`, a: `${cores}本`, c: choices(`${cores}本`, [2, 3, 4, 5].map(n => n + "本")),
+        exp: `複線図で、ボックスから${label}へ行く電線を数えると${cores}本。だからケーブルは${cores}心（VVF1.6-${cores}C）を使います。` },
+      { q: "ボックスの中の接続に使うリングスリーブの、種類・個数・刻印は？", a: sleeveStr(rows), c: choices(sleeveStr(rows), variants(rows, sleeveStr)),
+        exp: "表のとおり、接続点ごとに電線の本数と太さで決めます。1.6mm×2本だけが刻印「○」です。" },
+      { q: "リングスリーブのかわりに差込形コネクタを使うと、組み合わせは？", a: connStr(rows), c: choices(connStr(rows), variants(rows, connStr)),
+        exp: "差込形コネクタは、つなぐ電線の本数と同じ「○本用」を使います。" },
+    ];
+    let okN = 0, answered = 0;
+    $("quiz").innerHTML = qs.map((q, i) => `<div class="mini-q" data-i="${i}"><div class="q">Q${i + 1}. ${esc(q.q)}</div>
+      <div class="mini-choices">${q.c.map((c, j) => `<button type="button" data-k="${KANA[j]}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+      <div class="mini-exp" hidden></div></div>`).join("") + `<div id="quizDone"></div>`;
+    $("quiz").querySelectorAll(".mini-q").forEach(box => {
+      const q = qs[box.dataset.i];
+      box.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b || b.disabled) return;
+        const ok = b.dataset.v === q.a; answered++; if (ok) okN++;
+        box.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.v === q.a) x.classList.add("ok"); else if (x === b) x.classList.add("ng"); });
+        const exEl = box.querySelector(".mini-exp"); exEl.hidden = false;
+        exEl.innerHTML = (ok ? "<b>せいかい！</b> " : `<b>おしい！ 正解は ${esc(q.a)}</b> `) + esc(q.exp);
+        if (answered === qs.length) {
+          if (okN === qs.length) { const d = done(); d[ex.id] = true; Store.set("fukusen", d); renderPick(); }
+          const i = FUKUSEN.indexOf(ex), next = FUKUSEN[i + 1];
+          $("quizDone").innerHTML = `<div class="fk-done"><p>${okN} / ${qs.length} 問正解${okN === qs.length ? "。クリア！" : "。複線図を見なおして、もう一度やってみよう。"}</p>
+            <div class="fk-nav">${okN < qs.length ? `<button class="btn" type="button" id="retry">もう一度</button>` : "<span></span>"}
+            ${next ? `<button class="btn btn-primary has-arr" type="button" id="goNext">つぎの練習：${esc(next.title)}<span class="arr" aria-hidden="true"></span></button>` : `<a class="btn btn-primary has-arr" href="kigou.html">図記号ドリルへ<span class="arr" aria-hidden="true"></span></a>`}</div></div>`;
+          const r = $("retry"); if (r) r.onclick = () => load(i);
+          const g = $("goNext"); if (g) g.onclick = () => { load(i + 1); window.scrollTo(0, 0); };
+        }
+      });
+    });
+  }
+
+  $("pick").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) load(+b.dataset.i); });
+  $("prev").onclick = () => { if (step > 0) { step--; renderStep(); } };
+  $("next").onclick = () => { if (step <= last) { step++; renderStep(); } };
+  document.addEventListener("DOMContentLoaded", () => {
+    const i = FUKUSEN.findIndex(e => "#" + e.id === location.hash);
+    load(i >= 0 ? i : 0);
+  });
+})();
+</script>
+</body>
+</html>

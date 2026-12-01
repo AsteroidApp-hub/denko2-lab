@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Hiragino Maru Gothic ProN, Hiragino Sans, Noto Sans JP, sans-serif"><rect width="400" height="300" fill="#fff"/><style>#q:target~.lbl{display:none}</style><g stroke="#2f2f35" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g id="q"/>
+<rect x="14" y="132" width="150" height="40" fill="#c9cdd3"/>
+<rect x="236" y="132" width="150" height="40" fill="#c9cdd3"/>
+<rect x="140" y="122" width="120" height="60" rx="6" fill="#b3b8c0"/>
+<path d="M164 132 V172 M236 132 V172" stroke-dasharray="5 5" fill="none"/>
+<g class="lbl" stroke="none" fill="#2f2f35" font-size="15" font-weight="700" text-anchor="middle"><text x="200" y="158" fill="#2f2f35">TS</text><text x="90" y="112">VE管</text><text x="310" y="112">VE管</text><text x="200" y="210">TSカップリング</text></g>
+<g class="lbl" stroke="none" fill="#55565e" font-size="14" font-weight="700"><text x="20" y="252">かたい灰色のビニル管。カップリングに接着剤を</text><text x="20" y="272">ぬって差しこみ、管どうしをつなぐ</text></g>
+</g></svg>
