@@ -27,18 +27,7 @@
     var(--sky) 56% 67%, var(--navy) 67% 82%, var(--purple) 82% 88%, var(--teal) 88% 100%);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #15181f; --ink: #eceef2; --ink-2: #c2c6cf; --ink-3: #9ba0ab;
-    --frame: #9aa0ad; --line: #2e3440;
-    --blue: #7fb4ec; --on-blue: #0f1722; --blue-soft: #1c2b3e; --band: #182234;
-    --pink: #f07aa0; --orange: #f0a05a; --mustard: #e0c450; --green: #6cc890;
-    --sky: #6dbbe8; --navy: #8fb0e0; --purple: #b99ae0; --teal: #5cc9bb;
-    --blob-yellow: #2a2716; --blob-green: #1d2a1d; --blob-pink: #2e1d26; --blob-blue: #19263a;
-    --ok: #6cc890; --ok-soft: #173326; --ng: #f2867d; --ng-soft: #3a1c1a; --point: #2e2a16;
-    color-scheme: dark;
-  }
-}
+/* 暗い表示は、右上の月のボタンで選んだときだけ（端末の設定には合わせない。最初はいつも明るい表示） */
 :root[data-theme="dark"] {
   --bg: #15181f; --ink: #eceef2; --ink-2: #c2c6cf; --ink-3: #9ba0ab;
   --frame: #9aa0ad; --line: #2e3440;
@@ -70,7 +59,6 @@ button, input, select { font: inherit; color: inherit; }
 /* 線画イラスト：ダークでは反転して明るい線に */
 .illust { pointer-events: none; user-select: none; }
 :root[data-theme="dark"] .illust { filter: invert(1) hue-rotate(180deg) brightness(.92); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .illust { filter: invert(1) hue-rotate(180deg) brightness(.92); } }
 
 /* 背景の淡い不定形 */
 .bg-blobs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
@@ -139,7 +127,6 @@ main, .site-footer { position: relative; z-index: 1; }
 .arr.l::before { transform: scaleX(-1); }
 .arr.sm { width: 26px; height: 26px; } .arr.sm::before { width: 15px; height: 15px; }
 .btn-primary .arr { background: #fff; color: var(--blue); }
-:root[data-theme="dark"] .btn-primary .arr { background: var(--on-blue); }
 .pill-soft { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 8px 0 22px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-weight: 700; font-size: 14px; text-decoration: none; }
 .pill-soft:hover { filter: brightness(.97); }
 .tag { display: inline-flex; align-items: center; padding: 3px 14px; border-radius: 999px; background: var(--c, var(--ink-3)); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.6; }
@@ -172,7 +159,7 @@ a.sbox:hover { background: color-mix(in srgb, var(--c) 7%, var(--bg)); }
 .hero-ill-r { position: absolute; right: 34px; top: 34px; height: 130px; width: auto; z-index: 1; }
 .hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .hero h1 { margin: 0; font-size: clamp(30px, 4.6vw, 46px); font-weight: 900; color: var(--blue); line-height: 1.4; letter-spacing: .04em; }
-.hero .lead { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.85; max-width: 34em; }
+.hero .lead { text-wrap: pretty; margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.85; max-width: 34em; }
 .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; padding-top: 6px; }
 @media (max-width: 1060px) { .hero { padding: 40px 32px 220px; } .hero-ill-l { height: 190px; left: 24px; bottom: 18px; } .hero-ill-r { top: auto; bottom: 30px; right: 24px; height: 110px; } }
 @media (max-width: 560px) { .hero { padding: 32px 18px 180px; border-width: 4px; border-radius: 18px; } .hero-ill-l { height: 150px; } .hero-ill-r { height: 84px; } .hero .lead br { display: none; } }
@@ -436,7 +423,6 @@ a.sbox:hover { background: color-mix(in srgb, var(--c) 7%, var(--bg)); }
 
 /* ダーク時：明るい色の丸に乗る矢印は濃い色に */
 :root[data-theme="dark"] .arr { color: var(--bg); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .arr { color: var(--bg); } }
 
 /* ---------- 写真で覚える図鑑 ---------- */
 .zukan { padding-bottom: 80px; }
@@ -624,7 +610,9 @@ a.sbox:hover { background: color-mix(in srgb, var(--c) 7%, var(--bg)); }
 @media (max-width: 980px) { .practice-row { grid-template-columns: 1fr; } }
 
 /* ---------- ふりがな・用語 ---------- */
-ruby rt { font-size: .5em; font-weight: 500; letter-spacing: 0; line-height: 1; }
+/* ふりがなが漢字より長くても、漢字の間を空けない（ふりがなを詰め、はみ出しは左右に均等に） */
+ruby { ruby-align: center; }
+ruby rt { font-size: .5em; font-weight: 500; letter-spacing: -.04em; line-height: 1; ruby-align: center; }
 html[data-ruby="off"] rt { display: none; }
 .term { border-bottom: 1.5px dotted var(--ink-3); cursor: help; }
 .term:hover, .term:focus-visible { background: var(--blob-yellow); }

@@ -78,8 +78,7 @@
   const saved = Store.get("theme", null);
   if (saved) document.documentElement.dataset.theme = saved;
   function toggleTheme() {
-    const cur = document.documentElement.dataset.theme ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const cur = document.documentElement.dataset.theme || "light";   // 最初はいつも明るい表示
     const next = cur === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next; Store.set("theme", next);
   }
