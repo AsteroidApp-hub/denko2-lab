@@ -725,3 +725,4 @@ html[data-ruby="off"] rt { display: none; }
 .hint-btn svg { color: var(--mustard); }
 .site-footer a { color: inherit; }
 .site-footer .foot-note { opacity: 1; font-size: 13px; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
